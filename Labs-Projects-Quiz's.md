@@ -26,7 +26,7 @@ The scanner used Bash’s /dev/tcp feature to test connections.
 portscanner.sh
 
 #!/bin/bash
-# Simple TCP port scanner
+ Simple TCP port scanner
 
 if [ $# -ne 2 ]; then
   echo "Usage: $0 <hostfile> <portfile>"
