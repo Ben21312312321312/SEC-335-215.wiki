@@ -97,11 +97,4 @@ ip.addr == 10.0.5.31 && tcp.port == 22
 
 6. Difference in privileged vs unprivileged Nmap With sudo: Nmap sent raw SYN packets → only SYN/SYN-ACK/RST seen in Wireshark.
 Without sudo: Nmap fell back to connect() scans → extra packets (full 3-way handshake, ICMP, DNS lookups).
-📌 Key Takeaways
-/dev/tcp in Bash is a built-in redirection trick for TCP connections.
-A Bash port scanner can quickly test open/closed ports, though tools like Nmap are more powerful.
-Ping sweeps help map which hosts are alive in a subnet.
-Wireshark filters (ip.addr + tcp.port) make it easier to isolate handshake traffic.
-Privileged vs. unprivileged Nmap scans produce different packet traces — useful for understanding how scanning techniques work.
-
 # 
