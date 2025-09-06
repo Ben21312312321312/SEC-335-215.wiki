@@ -10,4 +10,5 @@ Nmap scan was also having an issue where I would get no results for like a minut
 
 Also, for deliverable #5 I noticed While the ping and fping tests only involve an ICMP packet transaction, the Nmap test includes the ICMP request and reply along with SYN and ACK TCP packets.  
 
+
 # week 3
