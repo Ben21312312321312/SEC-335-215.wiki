@@ -97,4 +97,136 @@ ip.addr == 10.0.5.31 && tcp.port == 22
 
 6. Difference in privileged vs unprivileged Nmap With sudo: Nmap sent raw SYN packets → only SYN/SYN-ACK/RST seen in Wireshark.
 Without sudo: Nmap fell back to connect() scans → extra packets (full 3-way handshake, ICMP, DNS lookups).
+
+# Assignment 2.2
+
+Deliverable 1 – Configure Windows Host
+
+Powered on the provided Windows 10 VM, verified it received an IP address in the 10.0.17.0/24 range:
+
+ipconfig
+IPv4 Address . . . . . . . : 10.0.17.131
+Subnet Mask . . . . . . . : 255.255.255.0
+Default Gateway . . . . . : 10.0.17.2
+
+
+Secured the system by creating a new administrator account and disabling the default champuser.
+
+Verified connectivity between Kali and the Windows host via ping.
+
+(Insert screenshot of ipconfig)
+
+Deliverable 2 – Enable Remote Desktop
+
+Enabled Remote Desktop Services using PowerShell:
+
+Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name fDenyTSConnections -Value 0
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+
+
+Verified TermService was running:
+
+Get-Service -Name TermService
+
+
+Scanned from Kali with Nmap:
+
+sudo nmap -sV -p 3389 10.0.17.131
+
+
+Results confirmed port 3389/tcp was open (ms-wbt-server).
+
+(Insert screenshot of nmap scan output)
+
+Deliverable 3 – RDP Session from Kali
+
+Installed FreeRDP client (xfreerdp).
+
+Connected to Windows host:
+
+xfreerdp /u:champuser /p:'YourPassword' /v:10.0.17.131 /cert-ignore
+
+
+Successfully opened a remote desktop session showing the Windows 10 desktop.
+
+(Insert screenshot of FreeRDP window with Windows desktop)
+
+Deliverable 4 – Version Scan on RDP
+
+Ran service version detection against RDP:
+
+sudo nmap -sV -p 3389 10.0.17.131
+
+
+Output showed:
+
+3389/tcp open ms-wbt-server Microsoft Terminal Services
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+
+
+(Insert screenshot of version scan results)
+
+Deliverable 6 – Full Port Scan (1–6000)
+
+Scanned all TCP ports from 1–6000:
+
+sudo nmap -p 1-6000 10.0.17.83
+
+
+Results:
+
+Not shown: 5999 filtered tcp ports (no-response)
+PORT     STATE SERVICE
+3389/tcp open  ms-wbt-server
+
+
+This confirmed only RDP was exposed by default.
+
+After enabling File & Printer Sharing firewall rules, ports 135, 139, and 445 became available.
+
+(Insert screenshot of 1–6000 scan)
+
+Deliverable 8 – Version Scan on Exposed Ports
+
+Focused version scan on the discovered ports:
+
+sudo nmap -sV -p 135,139,445,3389 10.0.17.83
+
+
+Results showed:
+
+135/tcp → Microsoft Windows RPC
+
+139/tcp → NetBIOS-SSN
+
+445/tcp → Microsoft SMB
+
+3389/tcp → Microsoft Terminal Services
+
+(Insert screenshot of targeted version scan)
+
+Deliverable 9 – Aggressive Scan (-A)
+
+Ran aggressive scan to combine OS detection, version detection, script scanning, and traceroute:
+
+sudo nmap -A -p 135,139,445,3389 10.0.17.83
+
+
+Results included:
+
+OS fingerprinting (guessed Windows 10 build 17763).
+
+SMB/NetBIOS info:
+
+Host script results:
+| nbstat: NetBIOS name: DESKTOP-XXXXXXX
+| smb2-security-mode: 3.1.1 - Message signing enabled but not required
+
+
+SSL certificate details from RDP.
+
+Provided a comprehensive fingerprint of the Windows host.
+
+(Insert screenshot of -A scan results)
+
 # 
