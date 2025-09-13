@@ -229,4 +229,9 @@ Provided a comprehensive fingerprint of the Windows host.
 
 (Insert screenshot of -A scan results)
 
-# 
+# Assignment 3.1 Activity
+This activity tightened my workflow across Bash, Nmap, DNS, and Git. I wrote a subnet scanner (./portscanner.sh 10.0.5 53) to loop 10.0.5.1–254 and test TCP/53, then validated results with Nmap (nmap -Pn -n -p 53 --open 10.0.5.0/24 -oG dns-servers2.txt) and parsed unique responders (awk '/open/{print $2}' dns-servers2.txt | sort -u). I also performed a DNS zone transfer to build a local dataset (dig @nsztm1.digi.ninja zonetransfer.me AXFR > zt.txt) and used awk to extract hostname,ip pairs from A records. Along the way I hit real-world issues: a quoting error (“unexpected EOF”), file-ownership and redirection pitfalls (e.g., tee: Permission denied), and Git repo trust/ownership warnings. I fixed these by cleaning up the script, understanding that shell redirection happens before sudo, using sudo tee or correcting ownership with chown, and pushing cleanly to GitHub.
+
+Technically, I reinforced subnet iteration, TCP vs UDP behavior for DNS, greppable Nmap output, and text processing with pipes (grep | awk | sort). Operationally, I practiced repeatable documentation and version control. Security-wise, the zone-transfer step was a reminder that misconfigured DNS can leak inventory data; scanning and enumeration should stay within authorized scope. Overall, the lab was a good blend of scripting, troubleshooting, and evidence collection.
+
+# Assignment 3.1 lab
