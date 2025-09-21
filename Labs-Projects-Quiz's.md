@@ -234,4 +234,25 @@ This activity tightened my workflow across Bash, Nmap, DNS, and Git. I wrote a s
 
 Technically, I reinforced subnet iteration, TCP vs UDP behavior for DNS, greppable Nmap output, and text processing with pipes (grep | awk | sort). Operationally, I practiced repeatable documentation and version control. Security-wise, the zone-transfer step was a reminder that misconfigured DNS can leak inventory data; scanning and enumeration should stay within authorized scope. Overall, the lab was a good blend of scripting, troubleshooting, and evidence collection.
 
-# Assignment 3.1 lab
+# Assignment 4.1 Activity
+**Lab**
+I identified the two exposed services with Nmap (-sV) and confirmed banners with quick HTTP/SSH probes (e.g., curl -I and an SSH banner grab). 
+[Nmap](https://nmap.org/book/man.html?utm_source=chatgpt.com)
+
+I parsed and exported Nmap output into CSV for reporting using an nmap→csv helper (saved the XML then converted to CSV for team notes). 
+[GitHub](https://github.com/maaaaz/nmaptocsv?utm_source=chatgpt.com)
+
+Remote code execution was invoked conceptually through a vulnerable CGI/Bash chain (Shellshock — environment variable injection into CGI) after seeing the server return system info from a crafted header; I documented the evidence and CVE advisory links. 
+[CISA](https://www.cisa.gov/news-events/alerts/2014/09/25/gnu-bourne-again-shell-bash-shellshock-vulnerability-cve-2014-6271-cve-2014-7169-cve-2014-7186-cve?utm_source=chatgpt.com)
+
+For the foothold I generated the 28-entry password list by searching rockyou.txt.gz for username-related hits and adding small username transforms (e.g., user, User123, user2024) to reach 28 candidates; I kept the list reproducible and saved the exact commands and passwords.txt. 
+[Kali Linux](https://www.kali.org/tools/wordlists/?utm_source=chatgpt.com)
+
+I used Hydra as the approved bruteforce tool (logged command, output file, and timestamps) and fell back to an OpenSSH/scripted approach when the server’s old host-key algorithms blocked libssh negotiation. 
+[GitHub](https://github.com/vanhauser-thc/thc-hydra?utm_source=chatgpt.com)
+
+For privilege escalation I researched proof-of-concepts on trusted exploit repositories and GTFOBins to plan safe testing in a disposable VM (I did not paste exploit code in the journal — I recorded compile/test steps, makefile commands, and a VM snapshot for reproducibility). 
+[Exploit Database](https://www.exploit-db.com/search?platform=linux&utm_source=chatgpt.com)
+
+**Reflection**
+This exercise reinforced how small misconfigurations (CGI wrappers, old distro versions, permissive web endpoints) drastically widen attack paths and how important reproducible documentation is for an analyst. I felt confident with reconnaissance and wordlist generation, but I want deeper, practical practice on safely building and testing local privilege-escalation PoCs (compiling C exploits, understanding kernel version constraints) and on modern SSH algorithm negotiation — specifically how to balance “allowing legacy algos” for testing versus keeping systems secure in production.
