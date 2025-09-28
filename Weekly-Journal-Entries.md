@@ -22,3 +22,40 @@ Identified key Windows services (RPC, NetBIOS, SMB, RDP).
 This demonstrated the process of exposing, connecting to, and enumerating a Windows system across the network using both configuration changes and reconnaissance tools.
 
 # week 3
+This activity tightened my workflow across Bash, Nmap, DNS, and Git. I wrote a subnet scanner (./portscanner.sh 10.0.5 53) to loop 10.0.5.1–254 and test TCP/53, then validated results with Nmap (nmap -Pn -n -p 53 --open 10.0.5.0/24 -oG dns-servers2.txt) and parsed unique responders (awk '/open/{print $2}' dns-servers2.txt | sort -u). I also performed a DNS zone transfer to build a local dataset (dig @nsztm1.digi.ninja zonetransfer.me AXFR > zt.txt) and used awk to extract hostname,ip pairs from A records. Along the way I hit real-world issues: a quoting error (“unexpected EOF”), file-ownership and redirection pitfalls (e.g., tee: Permission denied), and Git repo trust/ownership warnings. I fixed these by cleaning up the script, understanding that shell redirection happens before sudo, using sudo tee or correcting ownership with chown, and pushing cleanly to GitHub.
+
+Technically, I reinforced subnet iteration, TCP vs UDP behavior for DNS, greppable Nmap output, and text processing with pipes (grep | awk | sort). Operationally, I practiced repeatable documentation and version control. Security-wise, the zone-transfer step was a reminder that misconfigured DNS can leak inventory data; scanning and enumeration should stay within authorized scope. Overall, the lab was a good blend of scripting, troubleshooting, and evidence collection.
+
+# Week 4 
+Assignment 4.1 Activity
+Lab I identified the two exposed services with Nmap (-sV) and confirmed banners with quick HTTP/SSH probes (e.g., curl -I and an SSH banner grab). [Nmap](https://nmap.org/book/man.html?utm_source=chatgpt.com)
+
+I parsed and exported Nmap output into CSV for reporting using an nmap→csv helper (saved the XML then converted to CSV for team notes). [GitHub](https://github.com/maaaaz/nmaptocsv?utm_source=chatgpt.com)
+
+Remote code execution was invoked conceptually through a vulnerable CGI/Bash chain (Shellshock — environment variable injection into CGI) after seeing the server return system info from a crafted header; I documented the evidence and CVE advisory links. [CISA](https://www.cisa.gov/news-events/alerts/2014/09/25/gnu-bourne-again-shell-bash-shellshock-vulnerability-cve-2014-6271-cve-2014-7169-cve-2014-7186-cve?utm_source=chatgpt.com)
+
+For the foothold I generated the 28-entry password list by searching rockyou.txt.gz for username-related hits and adding small username transforms (e.g., user, User123, user2024) to reach 28 candidates; I kept the list reproducible and saved the exact commands and passwords.txt. [Kali Linux](https://www.kali.org/tools/wordlists/?utm_source=chatgpt.com)
+
+I used Hydra as the approved bruteforce tool (logged command, output file, and timestamps) and fell back to an OpenSSH/scripted approach when the server’s old host-key algorithms blocked libssh negotiation. [GitHub](https://github.com/vanhauser-thc/thc-hydra?utm_source=chatgpt.com)
+
+For privilege escalation I researched proof-of-concepts on trusted exploit repositories and GTFOBins to plan safe testing in a disposable VM (I did not paste exploit code in the journal — I recorded compile/test steps, makefile commands, and a VM snapshot for reproducibility). [Exploit Database](https://www.exploit-db.com/search?platform=linux&utm_source=chatgpt.com)
+
+Reflection This exercise reinforced how small misconfigurations (CGI wrappers, old distro versions, permissive web endpoints) drastically widen attack paths and how important reproducible documentation is for an analyst. I felt confident with reconnaissance and wordlist generation, but I want deeper, practical practice on safely building and testing local privilege-escalation PoCs (compiling C exploits, understanding kernel version constraints) and on modern SSH algorithm negotiation — specifically how to balance “allowing legacy algos” for testing versus keeping systems secure in production.
+
+# Week 5
+Are your own passwords guessable?
+I reviewed the structure of common passwords and public data that can be used to create targeted wordlists. If my personal passwords include proper nouns, birthdays, or easily discoverable interests, they are likely guessable. Therefore I avoid using those patterns for critical accounts.
+
+Are they repeated over multiple systems and services?
+I do reuse some passwords across low-risk sites, but I do not reuse credentials for important services (banking, email, work). I will transition to a password manager to remove all reuse.
+
+Are they included in lists such as rockyou?
+I checked common lists (rockyou and other breach lists) and some simple or common phrases I used previously appear there. I will avoid dictionary words and breached passwords. 
+
+How can you improve your password tradecraft?
+Use a password manager to generate and store unique high-entropy passwords.
+Prefer passphrases of 3–4 random words plus punctuation, or 12+ character random passwords.
+Enable MFA everywhere possible.
+Avoid using public info (names, birthdays, hometowns) as parts of passwords.
+What are you doing right?
+I back up critical account recovery info, use MFA for main accounts, and keep firmware/security patches current. I also document my password practices in my personal notes.
