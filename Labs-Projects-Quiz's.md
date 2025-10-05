@@ -256,3 +256,11 @@ For privilege escalation I researched proof-of-concepts on trusted exploit repos
 
 **Reflection**
 This exercise reinforced how small misconfigurations (CGI wrappers, old distro versions, permissive web endpoints) drastically widen attack paths and how important reproducible documentation is for an analyst. I felt confident with reconnaissance and wordlist generation, but I want deeper, practical practice on safely building and testing local privilege-escalation PoCs (compiling C exploits, understanding kernel version constraints) and on modern SSH algorithm negotiation — specifically how to balance “allowing legacy algos” for testing versus keeping systems secure in production.
+
+# Activity 6.1
+
+This lab/activity helped me understand how password hashes are stored and protected within Linux systems and how tools like John the Ripper and Hashcat can be used ethically for testing password strength. The process of extracting hashes, using unshadow, and matching hash algorithms to the correct cracking modes was challenging at first, but it made the structure of the /etc/shadow file much clearer.
+
+One of the main difficulties I faced was correctly identifying which entries actually contained hashes and understanding how salts affect the hashing process. Once I learned how to filter only valid $6$ (SHA-512) entries, the workflow became more logical.
+
+After completing this lab, I have a much greater appreciation for password managers and generators. Randomly generated, unique, and complex passwords drastically reduce the risk of being cracked by dictionary attacks. It’s also clear that password managers are essential for maintaining strong, unique credentials across multiple accounts—something nearly impossible to do manually. Overall, this lab showed me how critical good password hygiene is to overall system security.
