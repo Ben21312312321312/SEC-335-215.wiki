@@ -59,3 +59,45 @@ Enable MFA everywhere possible.
 Avoid using public info (names, birthdays, hometowns) as parts of passwords.
 What are you doing right?
 I back up critical account recovery info, use MFA for main accounts, and keep firmware/security patches current. I also document my password practices in my personal notes.
+
+# Week 10
+SUID File Discovery
+
+SUID (Set User ID) permissions allow an executable to run with the privileges of its owner rather than the user who runs it. Attackers can exploit improperly configured SUID binaries to escalate privileges.
+To identify SUID programs on a Linux system while suppressing permission errors, use:
+
+find / -perm -4000 -type f 2>/dev/null
+
+
+To narrow results to a specific filename or pattern (e.g., starting with b):
+
+find / -perm -4000 -type f 2>/dev/null | grep -E "/b[^/]*$"
+
+
+To verify the SUID bit and ownership:
+
+ls -l /path/to/file
+stat /path/to/file
+
+World-Writable File Discovery
+
+World-writable files (o+w) allow anyone to modify their contents, posing a serious security risk if found in system directories.
+To locate such files:
+
+find / -type f -perm -0002 2>/dev/null
+
+
+To limit the search to /etc or another directory:
+
+find /etc -type f -perm -0002 2>/dev/null
+
+
+Example for filtering specific files:
+
+find / -type f -perm -0002 2>/dev/null | grep -E "/s[^/]*$"
+
+
+To confirm the permissions:
+
+ls -l /etc/test.txt
+stat /etc/test.txt
