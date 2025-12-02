@@ -60,6 +60,12 @@ Avoid using public info (names, birthdays, hometowns) as parts of passwords.
 What are you doing right?
 I back up critical account recovery info, use MFA for main accounts, and keep firmware/security patches current. I also document my password practices in my personal notes.
 
+# Week 9 gloin
+
+I had struggled getting SSH to work at first but i eventually figured it out with the help of another classmate, they had pointed out what i had done wrong which cleared it all up.
+
+
+
 # Week 10
 SUID File Discovery
 
