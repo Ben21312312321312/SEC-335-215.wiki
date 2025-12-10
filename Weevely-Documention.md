@@ -2,7 +2,6 @@ During this assignment, I explored Weevely as a lightweight web shell tool for i
 
 Once connected, I tested several commands to verify execution, such as id, whoami, and directory navigation. The session output clearly showed that commands were being executed under the web server's account, demonstrating the access level provided by the uploaded agent. I also captured the resulting web traffic in Wireshark using a port 80 filter. Viewing the TCP stream revealed how Weevely encodes its requests and responses, including the encoded output of commands like cat /etc/passwd. Seeing the encoded traffic helped reinforce how web shells tunnel command execution inside normal HTTP requests.
 
-Reflection on the Assignment
 
 Working with Weevely gave me a more concrete understanding of how web shells allow attackers to interact with remote systems through standard web traffic. One of the most valuable parts of the exercise was seeing how Weevely hides its command output in encoded payloads, making the traffic visually different from typical HTTP requests. This helped reinforce why defenders need strong monitoring and input validation on upload directories.
 
