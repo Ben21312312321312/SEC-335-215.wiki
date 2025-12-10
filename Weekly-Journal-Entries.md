@@ -60,6 +60,13 @@ Avoid using public info (names, birthdays, hometowns) as parts of passwords.
 What are you doing right?
 I back up critical account recovery info, use MFA for main accounts, and keep firmware/security patches current. I also document my password practices in my personal notes.
 
+# Week 8 Reverse Shells
+Throughout this lab, I explored multiple techniques for establishing reverse shells across both Linux and Windows systems. A reverse shell allows a remote system to initiate a connection back to an attacker-controlled listener, creating an interactive command environment. I practiced using netcat-based listeners, as well as language-specific approaches such as Python, PHP, and PowerShell reverse shells. Each technique required understanding how outbound connections were formed and how input/output was redirected once the connection was established.
+
+One challenge I encountered was troubleshooting errors related to missing modules or incorrect syntax, especially in PowerShell. PowerShell reverse shells were particularly sensitive to Windows Defender, which actively blocks or terminates suspicious network activity. To complete the Windows portion of the lab, I learned how to modify Windows Defender’s real-time protection settings through PowerShell so the reverse shell could execute without being immediately quarantined. This step reinforced how endpoint protections influence exploitation pathways and how defensive mechanisms interrupt reverse connections.
+
+On the Linux side, Python-based reverse shells were reliable, especially when Python 2 and Python 3 were both available on the target. PHP reverse shells required uploading a script and invoking it through the web interface, which helped demonstrate how web servers can be used as initial footholds. Capturing the reverse shell traffic in Wireshark also provided insight into how simple TCP-based shells communicate and how commands are transmitted in plaintext.
+
 # Week 9 gloin
 
 I had struggled getting SSH to work at first but i eventually figured it out with the help of another classmate, they had pointed out what i had done wrong which cleared it all up.
